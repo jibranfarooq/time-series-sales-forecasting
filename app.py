@@ -1,5 +1,5 @@
 import streamlit as st
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as ab
 import pandas as pd
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.model_selection import train_test_split
@@ -67,7 +67,7 @@ if page == "Dashboard":
     c3.metric("Highest Sales", f"₹{max(sales):,.0f}")
 
     st.subheader("Monthly Sales Performance")
-    fig, ax = plt.subplots(figsize=(12, 5))
+    fig, ax = ab.subplots(figsize=(12, 5))
     ax.plot(months, sales, marker="o", linewidth=3)
     ax.set_ylabel("Sales (₹)")
     ax.tick_params(axis="x", rotation=45)
@@ -84,7 +84,7 @@ elif page == "Sales Analysis":
 
     st.metric("Sales in " + selected_month, f"₹{sales[index]:,}")
 
-    fig, ax = plt.subplots(figsize=(12, 5))
+    fig, ax = ab.subplots(figsize=(12, 5))
     ax.bar(months, sales)
     ax.set_ylabel("Sales (₹)")
     ax.tick_params(axis="x", rotation=45)
@@ -156,30 +156,30 @@ if uploaded_file is not None:
     st.metric("Root Mean Squared Error", f"₹{rmse:,.0f}")
     st.subheader("📊 Actual vs Predicted Sales")
 
-    plt.figure(figsize=(10, 5))
+    ab.figure(figsize=(10, 5))
 
-    plt.plot(
+    ab.plot(
             range(len(y_test)),
             y_test,
             marker="o",
             label="Actual Sales"
         )
 
-    plt.plot(
+    ab.plot(
             range(len(test_predictions)),
             test_predictions,
             marker="o",
             label="Predicted Sales"
         )
 
-    plt.xlabel("Test Data Months")
-    plt.ylabel("Sales (₹)")
-    plt.title("Actual vs Predicted Sales Comparison")
-    plt.legend()
-    plt.grid(True)
+    ab.xlabel("Test Data Months")
+    ab.ylabel("Sales (₹)")
+    ab.title("Actual vs Predicted Sales Comparison")
+    ab.legend()
+    ab.grid(True)
 
-    st.pyplot(plt)
-    plt.close()
+    st.pyplot(ab)
+    ab.close()
     uploaded_model = LinearRegression()
     uploaded_model.fit(uploaded_X, uploaded_y)
         
